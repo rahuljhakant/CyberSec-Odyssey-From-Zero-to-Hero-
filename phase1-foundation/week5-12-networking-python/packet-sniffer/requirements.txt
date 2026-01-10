@@ -1,0 +1,3 @@
+# Packet Sniffer Requirements
+scapy>=2.5.0
+

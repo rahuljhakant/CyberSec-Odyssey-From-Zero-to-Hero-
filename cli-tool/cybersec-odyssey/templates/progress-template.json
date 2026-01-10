@@ -1,0 +1,24 @@
+{
+  "user": "student",
+  "timestamp": "2024-01-01T00:00:00",
+  "phases": {
+    "phase1": {
+      "name": "Foundation",
+      "progress": 0,
+      "exercises": []
+    },
+    "phase2": {
+      "name": "Attacker's Toolkit",
+      "progress": 0,
+      "exercises": []
+    },
+    "phase3": {
+      "name": "Professional Tradecraft",
+      "progress": 0,
+      "exercises": []
+    }
+  },
+  "total_time": 0,
+  "last_updated": "2024-01-01T00:00:00"
+}
+

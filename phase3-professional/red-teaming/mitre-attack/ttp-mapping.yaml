@@ -1,0 +1,238 @@
+# MITRE ATT&CK TTP Mapping
+# Template for mapping penetration testing activities to MITRE ATT&CK framework
+# For educational purposes only
+
+phases:
+  - name: Initial Access
+    techniques:
+      - id: T1190
+        name: Exploit Public-Facing Application
+        description: Exploit vulnerabilities in public-facing applications
+        procedures:
+          - step: "1. Scan for open ports and services"
+            tool: "nmap, masscan"
+          - step: "2. Identify vulnerable services"
+            tool: "Nessus, OpenVAS"
+          - step: "3. Exploit vulnerabilities"
+            tool: "Metasploit, custom exploits"
+          - step: "4. Establish foothold"
+            tool: "Reverse shell, web shell"
+        
+      - id: T1078
+        name: Valid Accounts
+        description: Use compromised credentials to access systems
+        procedures:
+          - step: "1. Harvest credentials"
+            tool: "Mimikatz, credential dumpers"
+          - step: "2. Test credentials across systems"
+            tool: "CrackMapExec, Impacket"
+          - step: "3. Access systems with valid credentials"
+            tool: "RDP, SSH, WinRM"
+  
+  - name: Execution
+    techniques:
+      - id: T1059
+        name: Command and Scripting Interpreter
+        description: Execute commands and scripts
+        procedures:
+          - step: "1. PowerShell execution"
+            tool: "PowerShell Empire, Cobalt Strike"
+          - step: "2. Python reverse shell"
+            tool: "Custom scripts"
+          - step: "3. Bash commands"
+            tool: "SSH, web shells"
+        
+      - id: T1106
+        name: Native API
+        description: Use Windows API for execution
+        procedures:
+          - step: "1. Use Windows API calls"
+            tool: "Custom C/C++ code"
+  
+  - name: Persistence
+    techniques:
+      - id: T1053
+        name: Scheduled Task/Job
+        description: Create scheduled tasks for persistence
+        procedures:
+          - step: "1. Create scheduled task"
+            tool: "schtasks, PowerShell"
+          - step: "2. Configure to run on startup"
+            tool: "Windows Task Scheduler"
+        
+      - id: T1543
+        name: Create or Modify System Process
+        description: Create or modify system processes
+        procedures:
+          - step: "1. Install service"
+            tool: "sc.exe, PowerShell"
+          - step: "2. Modify existing service"
+            tool: "Service manipulation"
+  
+  - name: Privilege Escalation
+    techniques:
+      - id: T1548
+        name: Abuse Elevation Control Mechanism
+        description: Abuse elevation control mechanisms
+        procedures:
+          - step: "1. UAC bypass"
+            tool: "UAC bypass techniques"
+          - step: "2. Token manipulation"
+            tool: "Mimikatz, Incognito"
+        
+      - id: T1068
+        name: Exploitation for Privilege Escalation
+        description: Exploit vulnerabilities for privilege escalation
+        procedures:
+          - step: "1. Identify vulnerable services"
+            tool: "Local enumeration"
+          - step: "2. Exploit vulnerabilities"
+            tool: "Metasploit, custom exploits"
+  
+  - name: Defense Evasion
+    techniques:
+      - id: T1562
+        name: Impair Defenses
+        description: Disable or evade security controls
+        procedures:
+          - step: "1. Disable antivirus"
+            tool: "PowerShell, WMI"
+          - step: "2. Disable logging"
+            tool: "Event log manipulation"
+        
+      - id: T1027
+        name: Obfuscated Files or Information
+        description: Obfuscate files and information
+        procedures:
+          - step: "1. Encode payloads"
+            tool: "Base64, custom encoding"
+          - step: "2. Pack executables"
+            tool: "UPX, custom packers"
+  
+  - name: Credential Access
+    techniques:
+      - id: T1003
+        name: OS Credential Dumping
+        description: Dump credentials from OS
+        procedures:
+          - step: "1. Dump LSASS"
+            tool: "Mimikatz, ProcDump"
+          - step: "2. Extract credentials"
+            tool: "Mimikatz, pypykatz"
+        
+      - id: T1558
+        name: Steal or Forge Kerberos Tickets
+        description: Steal or forge Kerberos tickets
+        procedures:
+          - step: "1. Kerberoasting"
+            tool: "Impacket, Rubeus"
+          - step: "2. AS-REP Roasting"
+            tool: "Impacket, Rubeus"
+          - step: "3. Golden Ticket"
+            tool: "Mimikatz"
+  
+  - name: Discovery
+    techniques:
+      - id: T1087
+        name: Account Discovery
+        description: Discover accounts
+        procedures:
+          - step: "1. Enumerate users"
+            tool: "PowerShell, LDAP queries"
+          - step: "2. Enumerate groups"
+            tool: "net commands, PowerShell"
+        
+      - id: T1018
+        name: Remote System Discovery
+        description: Discover remote systems
+        procedures:
+          - step: "1. Network scanning"
+            tool: "nmap, masscan"
+          - step: "2. Active Directory enumeration"
+            tool: "BloodHound, PowerView"
+  
+  - name: Lateral Movement
+    techniques:
+      - id: T1021
+        name: Remote Services
+        description: Use remote services for lateral movement
+        procedures:
+          - step: "1. RDP"
+            tool: "xfreerdp, mstsc"
+          - step: "2. SSH"
+            tool: "ssh, plink"
+          - step: "3. WinRM"
+            tool: "Evil-WinRM, PowerShell"
+        
+      - id: T1077
+        name: Windows Admin Shares
+        description: Use Windows admin shares
+        procedures:
+          - step: "1. Access admin shares"
+            tool: "net use, smbclient"
+          - step: "2. Copy files"
+            tool: "copy, xcopy"
+  
+  - name: Collection
+    techniques:
+      - id: T1005
+        name: Data from Local System
+        description: Collect data from local system
+        procedures:
+          - step: "1. Search for sensitive files"
+            tool: "find, grep"
+          - step: "2. Extract data"
+            tool: "File system access"
+        
+      - id: T1039
+        name: Data from Network Shared Drive
+        description: Collect data from network shares
+        procedures:
+          - step: "1. Access network shares"
+            tool: "SMB, NFS"
+          - step: "2. Search and extract"
+            tool: "File system tools"
+  
+  - name: Exfiltration
+    techniques:
+      - id: T1041
+        name: Exfiltration Over C2 Channel
+        description: Exfiltrate data over C2 channel
+        procedures:
+          - step: "1. Establish C2 connection"
+            tool: "Cobalt Strike, custom C2"
+          - step: "2. Transfer data"
+            tool: "C2 framework"
+        
+      - id: T1048
+        name: Exfiltration Over Alternative Protocol
+        description: Exfiltrate using alternative protocols
+        procedures:
+          - step: "1. Use DNS, ICMP, etc."
+            tool: "DNS tunneling, ICMP tunneling"
+  
+  - name: Impact
+    techniques:
+      - id: T1486
+        name: Data Encrypted for Impact
+        description: Encrypt data for impact (ransomware simulation)
+        procedures:
+          - step: "1. Encrypt files"
+            tool: "Custom encryption scripts"
+          - step: "2. Note: Only simulate, do not actually encrypt"
+            tool: "Simulation only"
+        
+      - id: T1490
+        name: Inhibit System Recovery
+        description: Inhibit system recovery
+        procedures:
+          - step: "1. Delete backups"
+            tool: "File system commands"
+          - step: "2. Disable recovery options"
+            tool: "System configuration"
+
+notes: |
+  This is a template for mapping penetration testing activities to MITRE ATT&CK.
+  Customize based on your specific engagement requirements.
+  Always stay within scope and authorization.
+

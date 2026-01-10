@@ -1,0 +1,16 @@
+A Records:
+nkintteriors.com.
+50.63.130.66
+
+
+MX Records:
+nkintteriors.com.
+10 mailstore1.secureserver.net.
+0 smtp.secureserver.net.
+
+
+NS Records:
+nkintteriors.com.
+ns25.domaincontrol.com.
+ns26.domaincontrol.com.
+

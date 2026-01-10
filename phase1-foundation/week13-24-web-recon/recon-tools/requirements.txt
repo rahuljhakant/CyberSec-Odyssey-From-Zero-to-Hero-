@@ -1,0 +1,4 @@
+# Reconnaissance Tools Requirements
+requests>=2.28.0
+dnspython>=2.3.0
+
