@@ -1,102 +1,47 @@
 import React from 'react';
 
 function ExecutionResults({ results }) {
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'completed':
-        return '#4caf50';
-      case 'running':
-        return '#2196f3';
-      case 'error':
-        return '#f44336';
-      case 'timeout':
-        return '#ff9800';
-      default:
-        return '#666';
-    }
+  const colors = {
+    completed: 'var(--good)',
+    running: 'var(--accent)',
+    error: 'var(--bad)',
+    timeout: 'var(--warn)',
   };
+  const statusColor = colors[results.status] || 'var(--muted)';
 
   return (
-    <div style={{ marginTop: '30px' }}>
-      <h3 style={{ marginBottom: '15px', color: '#333' }}>Execution Results</h3>
-      
-      <div style={{
-        padding: '15px',
-        background: '#f5f5f5',
-        borderRadius: '6px',
-        marginBottom: '15px'
-      }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-          <strong>Status:</strong>
-          <span style={{
-            padding: '4px 12px',
-            borderRadius: '4px',
-            background: getStatusColor(results.status),
-            color: '#fff',
-            fontSize: '12px',
-            fontWeight: 'bold'
-          }}>
-            {results.status.toUpperCase()}
-          </span>
+    <div style={{ marginTop: 26 }}>
+      <h3 style={{ margin: '0 0 14px', fontSize: 16 }}>Execution Results</h3>
+
+      <div className="card-2" style={{ marginBottom: 14, padding: 14 }}>
+        <div className="row" style={{ gap: 10 }}>
+          <span className="muted" style={{ fontSize: 13 }}>Status</span>
+          <span className="status" style={{ background: statusColor }}>{results.status.toUpperCase()}</span>
+          {results.return_code !== undefined && (
+            <span className="muted" style={{ fontSize: 13, marginLeft: 'auto' }}>
+              return code: <b style={{ color: 'var(--ink)' }}>{results.return_code}</b>
+            </span>
+          )}
         </div>
-        
-        {results.return_code !== undefined && (
-          <div style={{ marginBottom: '10px' }}>
-            <strong>Return Code:</strong> {results.return_code}
-          </div>
-        )}
       </div>
 
       {results.output && (
-        <div style={{ marginBottom: '15px' }}>
-          <h4 style={{ marginBottom: '10px', color: '#333' }}>Output:</h4>
-          <pre style={{
-            background: '#1e1e1e',
-            color: '#d4d4d4',
-            padding: '15px',
-            borderRadius: '6px',
-            overflow: 'auto',
-            maxHeight: '400px',
-            fontSize: '13px',
-            fontFamily: 'monospace',
-            whiteSpace: 'pre-wrap',
-            wordWrap: 'break-word'
-          }}>
-            {results.output}
-          </pre>
+        <div style={{ marginBottom: 14 }}>
+          <div className="label">Output</div>
+          <pre className="terminal">{results.output}</pre>
         </div>
       )}
 
       {results.error && (
         <div>
-          <h4 style={{ marginBottom: '10px', color: '#f44336' }}>Error:</h4>
-          <pre style={{
-            background: '#ffebee',
-            color: '#c62828',
-            padding: '15px',
-            borderRadius: '6px',
-            overflow: 'auto',
-            maxHeight: '300px',
-            fontSize: '13px',
-            fontFamily: 'monospace',
-            whiteSpace: 'pre-wrap',
-            wordWrap: 'break-word',
-            border: '1px solid #ef5350'
-          }}>
-            {results.error}
-          </pre>
+          <div className="label" style={{ color: 'var(--bad)' }}>Error</div>
+          <pre className="terminal" style={{ color: '#ffb4bb', borderColor: 'var(--bad)' }}>{results.error}</pre>
         </div>
       )}
 
       {results.status === 'running' && (
-        <div style={{
-          padding: '15px',
-          background: '#e3f2fd',
-          borderRadius: '6px',
-          textAlign: 'center',
-          color: '#1976d2'
-        }}>
-          ⏳ Tool is still running... Results will update automatically.
+        <div className="banner banner-info" style={{ textAlign: 'center', color: 'var(--accent)' }}>
+          ⏳ Tool is still running… results update automatically.
         </div>
       )}
     </div>
@@ -104,4 +49,3 @@ function ExecutionResults({ results }) {
 }
 
 export default ExecutionResults;
-
