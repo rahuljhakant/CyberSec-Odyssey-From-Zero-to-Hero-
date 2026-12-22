@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSec Odyssey — Interactive Trainer</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a33; --panel2:#0f1730; --ink:#e8ecf7; --muted:#9aa7c7;
+    --accent:#4f8cff; --accent2:#22d3a6; --warn:#ffb020; --bad:#ff5d6c; --line:#243156;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#0b1020,#0a0f1f 60%,#0b1428);color:var(--ink);line-height:1.55}
+  header{padding:28px 20px 10px;text-align:center}
+  h1{margin:0;font-size:28px;letter-spacing:.3px}
+  h1 .shield{filter:drop-shadow(0 0 8px rgba(79,140,255,.6))}
+  .sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+  .wrap{max-width:900px;margin:0 auto;padding:16px 18px 60px}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
+  .tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;
+    cursor:pointer;font-size:13px;transition:.15s}
+  .tab:hover{color:var(--ink);border-color:var(--accent)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;
+    box-shadow:0 8px 30px rgba(0,0,0,.25)}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .pillar{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;transition:.15s;cursor:default}
+  .pillar:hover{transform:translateY(-3px);border-color:var(--accent2);box-shadow:0 10px 24px rgba(34,211,166,.12)}
+  .pillar b{display:block;font-size:14px;margin-bottom:4px}
+  .pillar span{color:var(--muted);font-size:12.5px}
+  .pill-num{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:7px;
+    background:var(--accent);color:#fff;font-size:12px;margin-right:8px;font-weight:700}
+  .progwrap{height:14px;background:#0a1026;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+  .progbar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+  .q{font-size:17px;font-weight:600;margin:0 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:.12s;font-size:14.5px}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(34,211,166,.15);border-color:var(--accent2)}
+  .opt.wrong{background:rgba(255,93,108,.14);border-color:var(--bad)}
+  .opt.disabled{cursor:default;opacity:.85}
+  .explain{margin-top:14px;padding:12px 14px;background:rgba(79,140,255,.08);border-left:3px solid var(--accent);
+    border-radius:8px;font-size:14px;color:var(--ink);display:none}
+  .explain.show{display:block}
+  .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:8px}
+  .btn{background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+  .row{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .score{font-size:15px}
+  .tag{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+    font-size:11px;padding:3px 9px;border-radius:999px}
+  .hidden{display:none}
+  .chk{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;border-bottom:1px solid var(--line)}
+  .chk:last-child{border-bottom:0}
+  .chk input{margin-top:3px;width:17px;height:17px;accent-color:var(--accent2);cursor:pointer}
+  .chk label{font-size:14px;cursor:pointer}
+  .chk .c{font-size:11px;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+  .result{text-align:center;padding:24px}
+  .result .big{font-size:46px;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  a{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="shield">🛡️</span> CyberSec Odyssey — Interactive Trainer</h1>
+  <p class="sub">A self-scoring tour of the entire security field. Progress saves in your browser.</p>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <div class="tab active" data-view="map">🗺️ The Map</div>
+    <div class="tab" data-view="quiz">🧠 Quiz</div>
+    <div class="tab" data-view="track">✅ Progress</div>
+  </div>
+
+  <!-- MAP -->
+  <section id="view-map">
+    <div class="card">
+      <div class="meta"><span>The 12 pillars of security</span><span class="tag">hover a card</span></div>
+      <div class="pillars" id="pillars"></div>
+      <p class="note">Open the matching chapter markdown (01–12) for the deep dive on each pillar.</p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="hidden">
+    <div class="card" id="quizCard">
+      <div class="meta">
+        <span id="qCounter">Question 1</span>
+        <span class="tag" id="qTag">foundations</span>
+      </div>
+      <div class="progwrap"><div class="progbar" id="qProg"></div></div>
+      <p class="q" id="qText">…</p>
+      <div class="opts" id="qOpts"></div>
+      <div class="explain" id="qExplain"></div>
+      <div class="row">
+        <span class="score" id="qScore">Score: 0</span>
+        <div>
+          <button class="btn ghost" id="qReset">Restart</button>
+          <button class="btn" id="qNext" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    <div class="card hidden result" id="quizResult"></div>
+  </section>
+
+  <!-- TRACK -->
+  <section id="view-track" class="hidden">
+    <div class="card">
+      <div class="meta"><span>Curriculum completion</span><span class="tag" id="trkPct">0%</span></div>
+      <div class="progwrap"><div class="progbar" id="trkProg"></div></div>
+      <div id="trkList"></div>
+      <div class="row"><span class="note">Saved automatically to this browser.</span>
+        <button class="btn ghost" id="trkReset">Clear progress</button></div>
+    </div>
+  </section>
+</div>
+
+<footer>Runs fully offline · no data leaves your browser · part of the CyberSec Odyssey curriculum</footer>
+
+<script>
+const PILLARS = [
+  ["Foundations & Core Concepts","CIA, risk, kill chain, ATT&CK, threat modeling"],
+  ["Governance, Risk & Compliance","Policy, frameworks, audit, BCP/DR"],
+  ["Identity & Access Management","AuthN/AuthZ, MFA, SSO, RBAC/ABAC"],
+  ["Network Security","OSI, firewalls, IDS/IPS, VPN, zero trust"],
+  ["Endpoint & OS Security","Linux/Windows internals, EDR, malware"],
+  ["Application Security","OWASP Top 10, injection, XSS, SAST/DAST"],
+  ["Cloud & Container Security","Shared responsibility, K8s, misconfig"],
+  ["Cryptography","Symmetric/asymmetric, hashing, PKI, TLS"],
+  ["Offensive Security","Recon, exploitation, AD attacks, C2"],
+  ["Defensive Security","SOC, SIEM, IR, forensics, hunting"],
+  ["Specialized & Emerging","OT/ICS, IoT, mobile, AI/ML security"],
+  ["Human Factors & Careers","Social engineering, ethics, law, jobs"]
+];
+const pc = document.getElementById('pillars');
+PILLARS.forEach((p,i)=>{const d=document.createElement('div');d.className='pillar';
+  d.innerHTML=`<b><span class="pill-num">${i+1}</span>${p[0]}</b><span>${p[1]}</span>`;pc.appendChild(d);});
+
+const QUIZ = [
+  {t:"foundations",q:"A hospital's records are encrypted but ransomware makes them unopenable in an emergency. Which CIA property failed?",
+   o:["Confidentiality","Integrity","Availability","Authenticity"],a:2,
+   e:"Availability — the data was safe and unaltered, but unusable when needed. Availability is not a lesser concern than confidentiality."},
+  {t:"foundations",q:"\"We have a threat of SQL injection in our app.\" What's technically wrong?",
+   o:["Nothing","SQLi is a vulnerability, not a threat","SQLi is a risk, not a threat","SQLi is an exploit, not a threat"],a:1,
+   e:"SQLi is a weakness = a vulnerability. The threat is the attacker; risk = likelihood × impact."},
+  {t:"iam",q:"A site asks for your password AND your mother's maiden name. Is that MFA?",
+   o:["Yes, two things","No — both are 'something you know'","Yes, if over HTTPS","Only on mobile"],a:1,
+   e:"Both are the same factor category (knowledge). Real MFA mixes categories (know + have + are)."},
+  {t:"iam",q:"Login works, but changing a URL id shows another user's data. Which of the 4 A's failed?",
+   o:["Authentication","Authorization","Accounting","Identification"],a:1,
+   e:"Authorization — you authenticated fine but the system didn't check the record belonged to you. This is IDOR."},
+  {t:"crypto",q:"Is Base64 a way to protect data?",
+   o:["Yes, it's encryption","Yes, it's hashing","No — it's just encoding","Only with a key"],a:2,
+   e:"Base64 is encoding: reversible by anyone, no key, no security. Formatting only."},
+  {t:"crypto",q:"Why is AES-ECB considered broken though AES is strong?",
+   o:["AES keys are too short","Identical plaintext blocks → identical ciphertext (patterns leak)","It uses no key","It's quantum-vulnerable"],a:1,
+   e:"The MODE (ECB) leaks patterns. Use AEAD modes like GCM. Crypto fails are usually misuse, not broken math."},
+  {t:"crypto",q:"With modern TLS, an attacker records your traffic today and steals the server key next year. Can they read today's traffic?",
+   o:["Yes, always","No — Perfect Forward Secrecy","Only with a quantum computer","Only if you used a VPN"],a:1,
+   e:"Ephemeral Diffie–Hellman keys (PFS) are discarded per session, so the long-term key can't decrypt past sessions."},
+  {t:"appsec",q:"What's the fundamental difference between CSRF and SSRF?",
+   o:["CSRF abuses the server; SSRF the browser","CSRF abuses the victim's browser; SSRF the server","They're identical","CSRF is only for APIs"],a:1,
+   e:"CSRF rides the victim's browser/cookies; SSRF tricks the server into making requests (e.g., to cloud metadata)."},
+  {t:"appsec",q:"Why does a parameterized query stop SQL injection?",
+   o:["It encrypts the input","It sends SQL structure and data separately, so input is only ever a value","It hides the query","It blocks the word SELECT"],a:1,
+   e:"Separating code from data means user input can never be parsed as SQL syntax — injection becomes impossible, not just filtered."},
+  {t:"appsec",q:"IDOR belongs to which OWASP Top 10 category?",
+   o:["Injection","Broken Access Control","Cryptographic Failures","SSRF"],a:1,
+   e:"Broken Access Control — the #1 web risk."},
+  {t:"cloud",q:"Your EC2 VM's OS is unpatched and gets exploited. Whose responsibility?",
+   o:["AWS","You","Nobody","Split 50/50"],a:1,
+   e:"IaaS: the provider secures the hardware/hypervisor; the guest OS and above are yours."},
+  {t:"cloud",q:"Why is a container escape worse than a process-sandbox escape?",
+   o:["Containers are slower","Containers share the host kernel → escape lands on the host","Containers have no logs","It isn't worse"],a:1,
+   e:"No hypervisor boundary; escaping reaches the host and every other container on it."},
+  {t:"network",q:"A port scan reports a port 'open.' What confirmed it?",
+   o:["A ping reply","A completed TCP three-way handshake","A DNS lookup","An ARP response"],a:1,
+   e:"SYN → SYN-ACK → ACK completed means the service accepted the connection."},
+  {t:"network",q:"DoH/DoT and DNSSEC solve which problems respectively?",
+   o:["Both privacy","Privacy / Integrity","Integrity / Privacy","Both integrity"],a:1,
+   e:"DoH/DoT encrypt queries (privacy); DNSSEC signs records (integrity). Different problems."},
+  {t:"endpoint",q:"Why do attackers specifically target the Windows LSASS process?",
+   o:["It runs the GUI","It caches credentials (hashes/tickets) in memory","It stores the registry","It controls the firewall"],a:1,
+   e:"Dumping LSASS yields reusable credentials for Pass-the-Hash/Ticket and lateral movement."},
+  {t:"grc",q:"Nightly 2 AM backups; server dies at 4 PM losing 14h of data. Which metric is that?",
+   o:["RTO","RPO","MTTR","SLA"],a:1,
+   e:"RPO (Recovery Point Objective) = acceptable data loss. RTO is how fast you restore."},
+  {t:"defensive",q:"Ransomware is actively spreading. Correct FIRST move?",
+   o:["Restore from backups","Contain/isolate affected systems","Reimage everything immediately","Pay the ransom"],a:1,
+   e:"Containment precedes eradication/recovery; restoring into an active infection re-infects. Preserve evidence too."},
+  {t:"defensive",q:"On the Pyramid of Pain, detecting which indicator hurts attackers MOST?",
+   o:["File hashes","IP addresses","Domain names","TTPs (behavior)"],a:3,
+   e:"TTPs are expensive to change; hashes/IPs are trivial to swap. Detecting behavior forces retooling."},
+  {t:"offensive",q:"What does a penetration-test client actually pay for?",
+   o:["A screenshot of a shell","The report: findings, risk, remediation","A list of open ports","Access credentials"],a:1,
+   e:"The report is the product — actionable, business-framed findings and fixes."},
+  {t:"specialized",q:"Why is prompt injection conceptually the same as SQL injection?",
+   o:["Both use SQL","Untrusted input mixed with trusted instructions; interpreter can't separate data from commands","Both target databases","Both need a password"],a:1,
+   e:"Same injection root cause; the interpreter changed (an LLM), the flaw class didn't."},
+  {t:"human",q:"\"Urgent secret wire transfer from the CEO before 5 PM.\" Best single control?",
+   o:["A spam filter","Out-of-band verification + dual authorization","A stronger password","Antivirus"],a:1,
+   e:"Verify through a different known channel; require dual approval for payment changes. Defeats most BEC."},
+  {t:"human",q:"Is \"I was just learning\" a defense under laws like the CFAA?",
+   o:["Yes","No — unauthorized access is the offense regardless of intent","Only for minors","Only for students"],a:1,
+   e:"Authorization is the line. Practice only on systems you own or are permitted to test."}
+];
+
+let qi=0, score=0, answered=false;
+const qText=document.getElementById('qText'), qOpts=document.getElementById('qOpts'),
+  qExplain=document.getElementById('qExplain'), qCounter=document.getElementById('qCounter'),
+  qTag=document.getElementById('qTag'), qScore=document.getElementById('qScore'),
+  qNext=document.getElementById('qNext'), qProg=document.getElementById('qProg'),
+  quizCard=document.getElementById('quizCard'), quizResult=document.getElementById('quizResult');
+
+function renderQ(){
+  answered=false; const item=QUIZ[qi];
+  qCounter.textContent=`Question ${qi+1} / ${QUIZ.length}`;
+  qTag.textContent=item.t; qText.textContent=item.q;
+  qProg.style.width=((qi)/QUIZ.length*100)+'%';
+  qScore.textContent=`Score: ${score}`;
+  qExplain.className='explain'; qExplain.textContent='';
+  qNext.disabled=true;
+  qOpts.innerHTML='';
+  item.o.forEach((opt,idx)=>{
+    const d=document.createElement('div'); d.className='opt'; d.textContent=opt;
+    d.onclick=()=>choose(idx,d); qOpts.appendChild(d);
+  });
+}
+function choose(idx,el){
+  if(answered)return; answered=true;
+  const item=QUIZ[qi];
+  [...qOpts.children].forEach((c,i)=>{c.classList.add('disabled');
+    if(i===item.a)c.classList.add('correct');});
+  if(idx===item.a){score++;} else {el.classList.add('wrong');}
+  qScore.textContent=`Score: ${score}`;
+  qExplain.textContent='💡 '+item.e; qExplain.classList.add('show');
+  qNext.disabled=false;
+  qProg.style.width=((qi+1)/QUIZ.length*100)+'%';
+}
+qNext.onclick=()=>{
+  if(qi<QUIZ.length-1){qi++;renderQ();}
+  else{showResult();}
+};
+document.getElementById('qReset').onclick=()=>{qi=0;score=0;quizResult.classList.add('hidden');quizCard.classList.remove('hidden');renderQ();};
+function showResult(){
+  quizCard.classList.add('hidden'); quizResult.classList.remove('hidden');
+  const pct=Math.round(score/QUIZ.length*100);
+  let msg = pct===100?"Perfect. You've got the fundamentals cold.":
+            pct>=80?"Strong. Review the ones you missed and move to the labs.":
+            pct>=60?"Solid start. Re-read the weak chapters, then retry.":
+            "Good first pass — this is how you find your gaps. Re-read and retake.";
+  quizResult.innerHTML=`<div class="big">${score}/${QUIZ.length}</div>
+    <p style="font-size:18px;margin:6px 0">${pct}%</p><p style="color:var(--muted)">${msg}</p>
+    <button class="btn" onclick="document.getElementById('qReset').click()">Retake quiz</button>`;
+}
+
+// TRACK
+const CHAPTERS=[
+  ["01","Foundations & Core Concepts"],["02","Governance, Risk & Compliance"],
+  ["03","Identity & Access Management"],["04","Network Security"],
+  ["05","Endpoint & OS Security"],["06","Application Security"],
+  ["07","Cloud & Container Security"],["08","Cryptography"],
+  ["09","Offensive Security"],["10","Defensive Security"],
+  ["11","Specialized & Emerging Domains"],["12","Human Factors & Careers"]
+];
+const KEY='cyodyssey_progress_v1';
+function loadProg(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function saveProg(p){localStorage.setItem(KEY,JSON.stringify(p))}
+function renderTrack(){
+  const p=loadProg(); const list=document.getElementById('trkList'); list.innerHTML='';
+  CHAPTERS.forEach(c=>{
+    const id='ch'+c[0]; const div=document.createElement('div'); div.className='chk';
+    div.innerHTML=`<input type="checkbox" id="${id}" ${p[id]?'checked':''}>
+      <label for="${id}"><span class="c">Ch ${c[0]}</span>${c[1]}</label>`;
+    div.querySelector('input').onchange=e=>{const pp=loadProg();pp[id]=e.target.checked;saveProg(pp);renderTrack();};
+    list.appendChild(div);
+  });
+  const done=CHAPTERS.filter(c=>p['ch'+c[0]]).length; const pct=Math.round(done/CHAPTERS.length*100);
+  document.getElementById('trkProg').style.width=pct+'%';
+  document.getElementById('trkPct').textContent=pct+'%';
+}
+document.getElementById('trkReset').onclick=()=>{if(confirm('Clear all saved progress?')){localStorage.removeItem(KEY);renderTrack();}};
+
+// TABS
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    ['map','quiz','track'].forEach(v=>document.getElementById('view-'+v).classList.add('hidden'));
+    document.getElementById('view-'+t.dataset.view).classList.remove('hidden');
+  };
+});
+
+renderQ(); renderTrack();
+</script>
+</body>
+</html>

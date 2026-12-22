@@ -4,6 +4,33 @@
 
 ---
 
+## 🎓 NEW: The Complete Interactive Curriculum
+
+This repo now includes a **deeply-explained, interactive curriculum that maps the *entire* security field** — every major domain, every core concept, explained in plain English with self-check questions, hands-on labs, and a browser-based quiz.
+
+> 🗺️ **Start here → [`curriculum/README.md`](curriculum/README.md)** — the complete map of the security field (12 pillars, nothing left out).
+>
+> 🧠 **Interactive trainer → [`curriculum/quiz.html`](curriculum/quiz.html)** — a self-scoring quiz + progress tracker that runs in your browser (just open the file, no server needed).
+>
+> 🧪 **Labs & challenges → [`curriculum/INTERACTIVE.md`](curriculum/INTERACTIVE.md)** — hands-on labs, a 40-question quiz bank, and capstone challenges.
+>
+> 📘 **Glossary → [`curriculum/GLOSSARY.md`](curriculum/GLOSSARY.md)** — every acronym and term, defined.
+
+**The 12 chapters** (each is a deep dive with 📖 concepts, 🧠 check-yourself questions, 🧪 try-it labs, 🎯 challenges, and ⚠️ ethics/law):
+
+| | Chapter | | Chapter |
+|---|---|---|---|
+| 01 | [Foundations & Core Concepts](curriculum/01-foundations.md) | 07 | [Cloud & Container Security](curriculum/07-cloud-security.md) |
+| 02 | [Governance, Risk & Compliance](curriculum/02-grc.md) | 08 | [Cryptography](curriculum/08-cryptography.md) |
+| 03 | [Identity & Access Management](curriculum/03-iam.md) | 09 | [Offensive Security (Red Team)](curriculum/09-offensive-security.md) |
+| 04 | [Network Security](curriculum/04-network-security.md) | 10 | [Defensive Security (Blue Team)](curriculum/10-defensive-security.md) |
+| 05 | [Endpoint & OS Security](curriculum/05-endpoint-os.md) | 11 | [Specialized & Emerging Domains](curriculum/11-specialized-domains.md) |
+| 06 | [Application Security](curriculum/06-appsec.md) | 12 | [Human Factors, Ethics & Careers](curriculum/12-human-and-career.md) |
+
+The original action-oriented syllabus below still stands — the curriculum **explains the concepts**, and the phase folders + syllabus **give you the hands-on reps.**
+
+---
+
 ## 📚 Table of Contents
 - [Phase 1: The Foundation (Months 0-6)](#phase-1-the-foundation-months-0-6)
 - [Phase 2: The Attacker's Toolkit (Months 6-18)](#phase-2-the-attackers-toolkit-months-6-18)
